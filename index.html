@@ -79,7 +79,7 @@ nav:not(.on){color:#fff}
 .btn:hover{background:var(--lila);color:var(--ink)}
 .btn svg{width:18px;height:18px}
 #hero .btns{gap:8px;margin-top:6px}
-#hero .btn{border-radius:4px;border:0;background:#3b1a7ae6;color:#fff;font:800 13px/1 Syne,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:0 18px;min-height:48px}
+#hero .btn{border-radius:4px;border:0;background:#3b1a7ae6;color:#fff;font:800 13px/1 Syne,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:0 18px;min-height:48px;white-space:nowrap}
 #hero .btn:first-child{background:#fff;color:var(--ink)}
 #hero .btn:hover{background:#ffd84d;color:var(--ink)}
 .portrait{position:relative;z-index:1;margin:0;justify-self:center;width:min(100%,380px,calc((100svh - 220px)*.724))}
@@ -101,8 +101,33 @@ nav:not(.on){color:#fff}
 .scroll i{width:1px;height:64px;background:#ffffff40;position:relative;overflow:hidden}
 .scroll i::after{content:"";position:absolute;inset:0;background:#fff;animation:drip 2s var(--ease) infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:900px){#hero{padding:96px max(5vw,16px) 92px}.hero-grid{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;width:min(58vw,250px)}.hatch{top:6%;height:24%;width:100%;right:-5vw}.name{font-size:min(9cqi,84px)}.vert,.s1{display:none}.chip{font-size:12.5px;padding:7px 12px}.chip.c1{left:-30%}.chip.c2{right:-30%}.chip.c3{display:none}}
+@media(max-width:900px){#hero{padding:96px max(5vw,16px) 110px}.hero-grid{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;width:min(58vw,250px)}.hatch{top:6%;height:24%;width:100%;right:-5vw}.name{font-size:min(9cqi,84px)}.vert,.s1{display:none}.chip{font-size:12.5px;padding:7px 12px}.chip.c1{left:-30%}.chip.c2{right:-30%}.chip.c3{display:none}}
+@media(max-width:560px){#hero .btns{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;width:100%}#hero .btn{justify-content:center}#hero .btn.cv{grid-column:1/-1;order:5}}
 @media(max-width:400px){#hero .btn{padding:0 16px;letter-spacing:.12em}}
+
+/* hero polish */
+.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),#ffffff38,transparent 70%);transition:background .2s}
+.grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-3%)}60%{transform:translate(-3%,6%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+.tag .rot{display:inline-grid;vertical-align:bottom;overflow:hidden;background:#ffd84d;color:var(--ink);padding:.06em .22em 0;border-radius:6px;text-shadow:none;margin-top:.12em}
+.tag .rot b{grid-area:1/1;font-weight:400;transition:transform .6s var(--ease),opacity .6s}
+.tag .rot b.out{transform:translateY(-110%);opacity:0}
+.tag .rot b.in{transform:translateY(110%);opacity:0}
+#hero .btn.ico{width:48px;padding:0;justify-content:center}
+#hero .btn.ico svg{width:20px;height:20px}
+/* scroll progress + section labels */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:linear-gradient(90deg,#ffd84d,var(--pink),#7c3aed);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:12px;font:700 13px "DM Sans";letter-spacing:.24em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
+.eyebrow::before{content:attr(data-i);font:800 13px Syne;letter-spacing:0;color:inherit;border:1.5px solid currentColor;border-radius:99px;padding:3px 9px}
+.eyebrow::after{content:"";height:1.5px;width:56px;background:currentColor;opacity:.5}
+#work .eyebrow{color:#ff8fbd}
+#skills .eyebrow{color:#7c3aed}
+:root[data-theme=dark] #skills .eyebrow{color:var(--lila)}
+.totop{color:inherit;text-decoration:none;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.totop:hover{color:var(--pink)}
+.totop i{display:inline-block;transition:transform .3s var(--ease);font-style:normal}
+.totop:hover i{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
 
 /* marquee */
 .mq{background:var(--ink);color:var(--pink2);overflow:hidden;padding:22px 0;white-space:nowrap;font:700 clamp(22px,3vw,36px) Syne}
@@ -263,8 +288,8 @@ nav:not(.on){color:#fff}
 .sk>div:nth-child(2){background:var(--pink);color:var(--ink)}
 .sk>div:nth-child(3){background:#fff;color:var(--ink)}
 .sk>div:nth-child(4){background:var(--lila);color:var(--ink)}
-.sk .num{position:absolute;right:18px;top:16px;font:800 56px/1 Syne;opacity:.22;letter-spacing:-.04em}
-.sk h3{font-size:24px;margin:0;padding-right:76px}
+.sk .num{position:absolute;right:20px;top:24px;font:800 30px/1 Syne;opacity:.35;letter-spacing:-.02em}
+.sk h3{font-size:24px;margin:0}
 .sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .sk li{border-radius:12px;padding:8px 13px;font-weight:600;font-size:15px;background:var(--pink2);color:var(--ink);transition:transform .3s var(--ease),background .3s}
 .sk>div:nth-child(2) li,.sk>div:nth-child(4) li{background:var(--ink);color:var(--pink2)}
@@ -305,6 +330,7 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
 <div id="loader" aria-hidden="true"><b id="cnt">0</b><small>Estephany Ruales · portafolio</small><div class="bar" id="lbar"></div></div>
 <div id="cur"></div><div id="dot"></div>
 
+<div id="prog" aria-hidden="true"></div>
 <nav id="nav">
  <a class="logo" href="#hero">er<i>.</i></a>
  <div class="links">
@@ -321,6 +347,8 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
  <div class="hero-bg" aria-hidden="true"><video id="heroVid" src="img/accesorios.mp4" poster="img/rm-poster.jpg" muted playsinline autoplay preload="auto"></video></div>
  <svg class="spark s1" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0l4 16 16 4-16 4-4 16-4-16L0 20l16-4z"/></svg>
  <svg class="spark s2" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0l4 16 16 4-16 4-4 16-4-16L0 20l16-4z"/></svg>
+ <div class="spot" aria-hidden="true"></div>
+ <div class="grain" aria-hidden="true"></div>
  <div class="hero-grid">
   <div class="hatch" aria-hidden="true"></div>
   <div class="hero-copy">
@@ -328,13 +356,13 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
    <p class="kicker" data-en="Hi, my name is">Hola, me llamo</p>
    <h1 class="name" aria-label="Estephany Ruales"><span class="ln" aria-hidden="true">Estephany</span><span class="ln" aria-hidden="true">Ruales</span></h1>
    <span class="rule" aria-hidden="true"></span>
-   <p class="tag" data-en="Full-stack developer who builds apps from the database to the interface">Desarrolladora full-stack que crea apps de la base de datos a la interfaz</p>
+   <p class="tag"><span data-en="Full-stack developer. I build">Desarrolladora full-stack. Creo</span> <span class="rot" id="rot" aria-hidden="true"><b>apps web</b></span><span class="sr" data-en="web apps, APIs, data dashboards and desktop apps">apps web, APIs, paneles de datos y apps de escritorio</span></p>
    <p class="lead" data-en="Systems Engineering student in my final semesters in Pereira, Colombia. I won my first hackathon in 2025.">Estudiante de últimos semestres de Ingeniería de Sistemas en Pereira, Colombia. Gané mi primera hackatón en 2025.</p>
    <div class="btns">
     <a class="btn mag" href="#work" data-en="See projects">Ver proyectos</a>
    <a class="btn ghost mag cv" href="cv-estephany-ruales.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-en="Download CV">Descargar CV</span></a>
-   <a class="btn ghost mag" href="https://github.com/estephanyrm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
-   <a class="btn ghost mag" href="https://www.linkedin.com/in/estephany-ruales-mazo-44941a211/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+   <a class="btn ghost mag ico" href="https://github.com/estephanyrm" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+   <a class="btn ghost mag ico" href="https://www.linkedin.com/in/estephany-ruales-mazo-44941a211/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
    </div>
   </div>
   <figure class="portrait float" data-d=".6">
@@ -353,6 +381,7 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
 <div class="mq" aria-hidden="true"><div class="t" id="mq1"></div></div>
 
 <section id="about" class="band"><div class="wrap">
+ <span class="eyebrow" data-i="01" data-en="About me">Sobre mí</span>
  <div class="intro">
  <figure class="me" id="me" style="margin:0">
   <div class="blob"></div>
@@ -372,7 +401,8 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
 
 <section id="work" class="band">
  <div class="head wrap" style="max-width:none">
-  <h2 data-en="Featured work">Proyectos <em>destacados</em></h2>
+  <div><span class="eyebrow" data-i="02" data-en="Projects">Proyectos</span>
+  <h2 data-en="Featured work">Proyectos <em>destacados</em></h2></div>
   <p data-en="Scroll to move sideways. Every video is a real recording of the app working.">Desliza para avanzar. Cada video es una grabación real de la app funcionando.</p>
  </div>
  <div class="track" id="track"></div>
@@ -381,17 +411,20 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
 <div class="mq alt" aria-hidden="true"><div class="t" id="mq2"></div></div>
 
 <section id="more" class="band"><div class="wrap">
+ <span class="eyebrow" data-i="03" data-en="Other work">Otros trabajos</span>
  <h2 data-en="More builds">Más proyectos</h2>
  <p style="color:var(--soft);max-width:60ch;margin:14px 0 0" data-en="Robotics, algorithms and object-oriented design: the base under everything else.">Robótica, algoritmos y diseño orientado a objetos: la base de todo lo demás.</p>
  <div class="more" id="moreGrid"></div>
 </div></section>
 
 <section id="skills" class="band"><div class="wrap">
+ <span class="eyebrow" data-i="04" data-en="Skills">Habilidades</span>
  <h2 data-en="My stack">Mi stack</h2>
  <div class="sk" id="sk"></div>
 </div></section>
 
 <section id="path" class="band"><div class="wrap">
+ <span class="eyebrow" data-i="05" data-en="Journey">Trayectoria</span>
  <h2 data-en="Journey">Trayectoria</h2>
  <div class="tl" id="tl"><div class="rail"><i id="rail"></i></div></div>
  <div class="edu">
@@ -402,6 +435,7 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
 </div></section>
 
 <section id="contact" class="band">
+ <span class="eyebrow" data-i="06" data-en="Contact" style="justify-content:center;color:var(--ink)">Contacto</span>
  <span class="huge" id="huge" aria-label="Hablemos" data-en="Let's talk">Hablemos</span>
  <p data-en="Looking for a junior developer who learns fast and ships? Let's talk.">¿Buscas una desarrolladora junior que aprende rápido y entrega resultados? Conversemos.</p>
  <div class="btns">
@@ -410,7 +444,7 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
   <a class="btn ghost mag cv" href="cv-estephany-ruales.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-en="Download CV">Descargar CV</span></a>
  </div>
 </section>
-<footer><span>© 2026 Estephany Ruales</span><span data-en="Built with HTML, CSS and GSAP">Hecho con HTML, CSS y GSAP</span></footer>
+<footer><span>© 2026 Estephany Ruales</span><span data-en="Built with HTML, CSS and GSAP">Hecho con HTML, CSS y GSAP</span><a class="totop" href="#hero"><span data-en="Back to top">Volver arriba</span> <i aria-hidden="true">↑</i></a></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -498,7 +532,7 @@ const S=[
  ['Frameworks y web','Frameworks and web',['React','Next.js','Node.js','Express','Ruby on Rails','Flask','Tailwind CSS','HTML/CSS'],'Next.js en Accesorios RM, Rails en FlowArena, React y Express en la clínica y Flask en HealthView.','Next.js in Accesorios RM, Rails in FlowArena, React and Express in the clinic and Flask in HealthView.'],
  ['Bases de datos','Databases',['PostgreSQL','MySQL','MongoDB','SQLite','Prisma','SQLAlchemy'],'PostgreSQL en cuatro proyectos, MySQL con 833.586 registros en HealthView y MongoDB en MotoXpress.','PostgreSQL in four projects, MySQL with 833,586 records in HealthView and MongoDB in MotoXpress.'],
  ['Herramientas','Tools',['Git','GitHub','Docker','Vercel','Vite','Arduino'],'Git y GitHub en todo, Docker y Vercel en Accesorios RM y Arduino en robótica.','Git and GitHub everywhere, Docker and Vercel in Accesorios RM and Arduino for robotics.']];
-$('#sk').innerHTML=S.map(([a,b,l,u,ue],i)=>`<div><span class="num" aria-hidden="true">${String(l.length).padStart(2,'0')}</span><h3 data-en="${b}">${a}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="use" data-en="${ue}">${u}</p></div>`).join('');
+$('#sk').innerHTML=S.map(([a,b,l,u,ue],i)=>`<div><h3 data-en="${b}">${a}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="use" data-en="${ue}">${u}</p></div>`).join('');
 
 /* timeline */
 const T=[
@@ -514,7 +548,7 @@ $('#tl').insertAdjacentHTML('beforeend',T.map(t=>`<article><time data-en="${t[1]
 /* language toggle */
 let lang='es';
 const nodes=$$('[data-en]');nodes.forEach(n=>n.dataset.es=n.textContent);
-const setLang=l=>{lang=l;document.documentElement.lang=l;nodes.forEach(n=>{n.textContent=n.dataset[l]});$('#lang').textContent=l==='es'?'EN':'ES';document.querySelectorAll('a.cv').forEach(a=>a.href=l==='es'?'cv-estephany-ruales.pdf':'cv-estephany-ruales-en.pdf');splitBig();splitHuge();try{localStorage.setItem('lang',l)}catch(e){}};
+const setLang=l=>{lang=l;document.documentElement.lang=l;nodes.forEach(n=>{n.textContent=n.dataset[l]});$('#lang').textContent=l==='es'?'EN':'ES';document.querySelectorAll('a.cv').forEach(a=>a.href=l==='es'?'cv-estephany-ruales.pdf':'cv-estephany-ruales-en.pdf');splitBig();splitHuge();window.rotLang&&rotLang();try{localStorage.setItem('lang',l)}catch(e){}};
 $('#lang').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
 
 /* CV download: inside the Claude viewer plain download links are blocked, so the
@@ -565,6 +599,15 @@ $$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundi
  const next=()=>{i=(i+1)%L.length;const [f,p]=L[i];v.poster=`img/${p}-poster.jpg`;v.src=`img/${f}.mp4`;play()};
  v.addEventListener('timeupdate',()=>{if(v.currentTime>9)next()});v.addEventListener('ended',next);
  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():v.pause())).observe(v)})();
+
+/* rotating word in the hero */
+(()=>{const r=$('#rot');if(!r)return;const W={es:['apps web','APIs','paneles de datos','apps de escritorio'],en:['web apps','APIs','data dashboards','desktop apps']};let i=0;
+ const set=t=>{r.innerHTML=`<b>${t}</b>`};window.rotLang=()=>set(W[document.documentElement.lang==='en'?'en':'es'][i]);rotLang();
+ if(RM)return;setInterval(()=>{const L=W[document.documentElement.lang==='en'?'en':'es'];i=(i+1)%L.length;const o=r.querySelector('b');const n=document.createElement('b');n.textContent=L[i];n.className='in';r.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>{o.classList.add('out');n.classList.remove('in')}));setTimeout(()=>o.remove(),650)},2400)})();
+
+/* spotlight that follows the mouse + scroll progress */
+$('#hero').addEventListener('pointermove',e=>{const r=$('#hero').getBoundingClientRect();$('.spot').style.setProperty('--mx',e.clientX-r.left+'px');$('.spot').style.setProperty('--my',e.clientY-r.top+'px')});
+const prog=()=>{const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform=`scaleX(${h>0?scrollY/h:0})`};addEventListener('scroll',prog,{passive:true});prog();
 
 /* hero float parallax with mouse */
 const fl=$$('.float');

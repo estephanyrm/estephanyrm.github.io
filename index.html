@@ -299,6 +299,27 @@ nav:not(.on){color:#fff}
 @media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.sk>div{min-height:0}}
 @media(max-width:520px){.sk{grid-template-columns:minmax(0,1fr)}}
 
+/* certifications */
+#certs{background:var(--ink);color:#fdeef5}
+#certs .eyebrow{color:#ff8fbd}
+.certs-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.certs-head p{color:#cbb0c2;max-width:40ch;margin:0}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.cert{position:relative;overflow:hidden;border-radius:24px;padding:24px;background:#2a1124;border:1px solid #4a2140;display:flex;flex-direction:column;gap:10px;min-height:210px;transform-style:preserve-3d}
+.cert::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),#ff3d8b33,transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.cert:hover::before{opacity:1}
+.cert .ct{display:flex;align-items:center;gap:10px}
+.cert .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--pink);color:var(--ink)}
+.cert:nth-child(3n+2) .ic{background:var(--lila)}
+.cert:nth-child(3n) .ic{background:#ffd84d}
+.cert .ic svg{width:22px;height:22px}
+.cert .iss{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#ffd3e6}
+.cert h3{font-size:clamp(19px,1.7vw,23px);line-height:1.15;margin:4px 0 0}
+.cert .area{margin:0;color:#cbb0c2;font-size:15px}
+.cert time{margin-top:auto;font-weight:700;font-size:14px;color:#ff8fbd}
+@media(max-width:900px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.certs{grid-template-columns:minmax(0,1fr)}.cert{min-height:0}}
+
 /* timeline */
 .tl{position:relative;margin-top:48px;display:grid;gap:30px;padding-left:40px}
 .tl .rail{position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
@@ -423,8 +444,14 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
  <div class="sk" id="sk"></div>
 </div></section>
 
+<section id="certs" class="band"><div class="wrap">
+ <span class="eyebrow" data-i="05" data-en="Certifications">Certificaciones</span>
+ <div class="certs-head"><h2 data-en="Always learning">Siempre aprendiendo</h2><p data-en="Six certifications in data, artificial intelligence and Linux from Cisco, CertiProf and Red Hat.">Seis certificaciones en datos, inteligencia artificial y Linux de Cisco, CertiProf y Red Hat.</p></div>
+ <div class="certs" id="certGrid"><article class="cert tilt"><div class="ct"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="iss">Cisco</span></div><h3>Data Analytics Essentials</h3><p class="area" data-en="Data analytics">Análisis de datos</p><time data-en="Oct 2026">Oct 2026</time></article><article class="cert tilt"><div class="ct"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="iss">Cisco</span></div><h3>Introduction to Data Science</h3><p class="area" data-en="Data science">Ciencia de datos</p><time data-en="Sep 2026">Sep 2026</time></article><article class="cert tilt"><div class="ct"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="iss">Cisco</span></div><h3>AI Fundamentals: Language and Vision in AI</h3><p class="area" data-en="Artificial intelligence">Inteligencia artificial</p><time data-en="Sep 2026">Sep 2026</time></article><article class="cert tilt"><div class="ct"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="iss">Cisco</span></div><h3>AI Fundamentals: Foundations for Understanding AI</h3><p class="area" data-en="Artificial intelligence">Inteligencia artificial</p><time data-en="Sep 2026">Sep 2026</time></article><article class="cert tilt"><div class="ct"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="iss">CertiProf</span></div><h3>Generative AI Professional Certification (GAIPC)</h3><p class="area" data-en="Generative AI">IA generativa</p><time data-en="Jul 2026 · valid until 2029">Jul 2026 · vigente hasta 2029</time></article><article class="cert tilt"><div class="ct"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M12 15h5"/></svg></span><span class="iss">Red Hat</span></div><h3 data-en="Red Hat System Administration I (RH124), version 10">Red Hat System Administration I (RH124), versión 10</h3><p class="area" data-en="Linux">Linux</p><time data-en="Jun 2026">Jun 2026</time></article></div>
+</div></section>
+
 <section id="path" class="band"><div class="wrap">
- <span class="eyebrow" data-i="05" data-en="Journey">Trayectoria</span>
+ <span class="eyebrow" data-i="06" data-en="Journey">Trayectoria</span>
  <h2 data-en="Journey">Trayectoria</h2>
  <div class="tl" id="tl"><div class="rail"><i id="rail"></i></div></div>
  <div class="edu">
@@ -435,7 +462,7 @@ footer{background:var(--ink);color:#cbb0c2;padding:24px max(5vw,16px);display:fl
 </div></section>
 
 <section id="contact" class="band">
- <span class="eyebrow" data-i="06" data-en="Contact" style="justify-content:center;color:var(--ink)">Contacto</span>
+ <span class="eyebrow" data-i="07" data-en="Contact" style="justify-content:center;color:var(--ink)">Contacto</span>
  <span class="huge" id="huge" aria-label="Hablemos" data-en="Let's talk">Hablemos</span>
  <p data-en="Looking for a junior developer who learns fast and ships? Let's talk.">¿Buscas una desarrolladora junior que aprende rápido y entrega resultados? Conversemos.</p>
  <div class="btns">
@@ -661,6 +688,7 @@ const intro=()=>{
  gsap.to('#me',{y:-40,ease:'none',scrollTrigger:{trigger:'#about',start:'top bottom',end:'bottom top',scrub:true}});
  rv('.card',{y:60,opacity:0,duration:.8,ease:'expo.out',stagger:.07,onComplete:()=>$$('.card').forEach(c=>c.classList.add('ready'))},'#moreGrid');
  rv('.sk>div',{y:70,opacity:0,rotate:(i)=>[-4,3,-3,4][i],duration:.9,ease:'expo.out',stagger:.1},'#sk');
+ rv('.cert',{y:60,opacity:0,rotate:(i)=>[-3,2,-2,3,-2,2][i],duration:.9,ease:'expo.out',stagger:.08},'#certGrid');
  rv('.tl article',{x:-40,opacity:0,duration:.8,stagger:.12,ease:'expo.out'},'#tl','top 80%');
  rv('.edu div',{y:50,opacity:0,rotate:(i)=>[-4,3,-2][i],duration:.9,stagger:.1,ease:'expo.out'},'.edu','top 88%');
  rv('#huge span',{yPercent:100,opacity:0,duration:1,stagger:.05,ease:'expo.out'},'#contact','top 75%');

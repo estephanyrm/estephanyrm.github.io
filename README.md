@@ -17,5 +17,5 @@ HTML, CSS y JavaScript sin frameworks, con [GSAP](https://gsap.com/) y ScrollTri
 
 ## Contacto
 
-- LinkedIn: [estephany-ruales-mazo](https://www.linkedin.com/in/estephany-ruales-mazo-44941a211/)
+- LinkedIn: [estephany-ruales-mazo](https://www.linkedin.com/in/estephany-ruales/)
 - GitHub: [estephanyrm](https://github.com/estephanyrm)
